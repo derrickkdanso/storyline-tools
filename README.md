@@ -11,7 +11,7 @@ Each dataset has two experiments:
 
 The **attribution** map shows factual minus counterfactual.
 
-> **Data availability.** IFS-FESOM data can be downloaded by anyone with the right DestinE access (section 4). The **20CRv3+ (ReBASE) data are not yet publicly available.** Unless you run on a system that already hosts them (for example JASMIN), you can only run the 20CRv3 part with the **example files in this repository** (July 2019, UK box).
+> **Data availability.** IFS-FESOM data can be downloaded by anyone with the right DestinE access (section 4). The **20CRv3+ (ReBASE) data are not yet publicly available.** Unless you run on a system that already hosts them (for example JASMIN), you can only run the 20CRv3 part with the **example files in this repository** (July 2019, UK).
 
 Runs on an HPC system or a local machine. You need **R** for the maps, and **Python** only to download your own IFS-FESOM data.
 
@@ -29,7 +29,7 @@ Runs on an HPC system or a local machine. You need **R** for the maps, and **Pyt
 │   └── climate_maps.R                   functions used by the notebook
 ├── notebooks/
 │   └── plot_maps.ipynb                  makes the maps (R kernel)
-└── data/                                demonstration dataset (July 2019, UK box)
+└── data/                                demonstration dataset (July 2019, UK only)
     ├── IFS-FESOM/hourly/2t/{hist,cont}/
     ├── IFS-FESOM/hourly/avg_tprate/{hist,cont}/
     └── 20CRv3/{501_2009,502_2009}/POSTPROC/201907/
@@ -89,7 +89,7 @@ Run both scripts from the folder where you want the data (for example `data/ifs/
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `year`, `month` | one calendar month per run | 2024, 7 |
+| `year`, `month` | one calendar month per run | 2019, 7 |
 | `experiments` | `hist` (factual), `cont` (counterfactual) | both |
 | `realizations` | ensemble members 1 to 5 | all five |
 | `parameter` | parameter ID (167 = 2 m temperature) | `["167"]` |
@@ -105,7 +105,7 @@ This writes ten GRIB files per variable per month, named `YYYYMM_experiment_rN.g
 
 **Step 2: convert and organise.**
 ```bash
-bash convert_grib2netcdf.sh
+./convert_grib2netcdf.sh
 ```
 Each file is converted to NetCDF and placed in `hourly/<variable>/<hist or cont>/YYYYMM_<experiment>_rN.nc`. The GRIB file is deleted only after a successful conversion; existing NetCDF files are never overwritten; files with several variables are skipped. To keep GRIB files, skip this step.
 
@@ -120,7 +120,7 @@ All settings are in **Cell 2** of the notebook. Cells 1, 3 and 4 need no editing
 | Setting | Options | Example |
 |---|---|---|
 | `field` | `'tas'` (2 m temperature), `'pr'` (rainfall) | `'tas'` |
-| `statistic` | temperature: `'mean'`, `'max'`, `'min'`; rainfall: `'total'` | `'max'` |
+| `statistic` | temperature (only max at this point for 20CRv3+): `'mean'`, `'max'`, `'min'`; rainfall: `'total'` | `'max'` |
 | `models` | `'20CRv3'`, `'IFS-FESOM'` or both | both |
 | `experiments` | `'attribution'`, or `c('factual', 'counterfactual')` | `'attribution'` |
 | `start`, `end` | first and last day (YYYY-MM-DD) | `'2019-07-25'` |
@@ -141,7 +141,7 @@ Notes:
 
 ## 6. About the data
 
-**IFS-FESOM (DestinE).** Hourly data, five members per experiment, from the Polytope API (activity `story-nudging`, dataset `climate-dt`, model `ifs-fesom`, generation 2). The notebook averages the members. https://platform.destine.eu/
+**IFS-FESOM (DestinE).** Hourly data, five members per experiment, from the Polytope API (activity `story-nudging`, dataset `climate-dt`, model `ifs-fesom`, generation 2). The notebook averages the members. https://platform.destine.eu/docs/climate-dt-user-guide/doc/data/data_catalogue.html
 
 **20CRv3+ (ReBASE).** Three-hourly ensemble-mean files, **not yet publicly available** (hosted on JASMIN; July 2019 examples included here). Files needed per month and experiment: `TMP2m` (mean temperature), `TMAX2m` (daily maximum), `TMIN2m` (daily minimum), `PRATE` (rainfall). To use only IFS-FESOM, set `models <- 'IFS-FESOM'`.
 
@@ -180,6 +180,7 @@ John, A., Beyer, S., Athanase, M., Sánchez-Benítez, A., Goessling, H. F., Hoss
 Thomas, R., Compo, G. P., George, S., Hegerl, G. C., Schurer, A., Shepherd, T. G., Slivinski, L. C., Thompson, V., and Hawkins, E. (2026). Everyday weather in a warmer world. *Earth System Dynamics*, 17, 1365-1380. https://doi.org/10.5194/esd-17-1365-2026
 
 **Citation of this software:** 
+
 **Funding:** C3S 
 
 **Contact:** Derrick Danso (d.k.danso@reading.ac.uk), Ed Hawkins (e.hawkins@reading.ac.uk)
