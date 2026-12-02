@@ -161,17 +161,7 @@ Notes:
 
 ---
 
-## 8. Limitations
-
-- Fields: 2 m temperature and rainfall only.
-- Ensemble means only: no member statistics, no stippling at this time.
-- IFS-FESOM covers only what you download (demonstration: UK only, July 2019).
-- 20CRv3+ (ReBASE) data are not publicly available yet.
-- Tested on JASMIN with an R kernel.
-
----
-
-## 9. Citation and contact
+## 8. Citation and contact
 
 **If you use the IFS-FESOM data, please cite:**
 John, A., Beyer, S., Athanase, M., Sánchez-Benítez, A., Goessling, H. F., Hossain, A., et al. (2026). Global kilometer-scale climate storylines using spectral nudging. *Journal of Advances in Modeling Earth Systems*, 18, e2025MS005326. https://doi.org/10.1029/2025MS005326
