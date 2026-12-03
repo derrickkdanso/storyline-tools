@@ -308,7 +308,7 @@ get.maps <- function(field, stat, models, experiments, start, end, region = NULL
 # brks:      your own colour breaks (overrides lim and step)
 # base.size / axis.size: font sizes;  panel.space: space between the panels in cm;  n.ticks: axis labels per axis
 # bar.width: length of the colour bar
-plot.maps <- function(d, lim = NULL, step = NULL, brks = NULL, base.size = 16, axis.size = 15,
+plot.maps <- function(d, lim = NULL, step = NULL, brks = NULL, base.size = 15, axis.size = 14,
                       panel.space = 1.8, n.ticks = 4, bar.width = 36) {
     cfg   <- fields[[attr(d, 'field')]]
     att   <- attr(d, 'att')
@@ -393,7 +393,7 @@ plot.maps <- function(d, lim = NULL, step = NULL, brks = NULL, base.size = 16, a
         theme_bw(base_size = base.size) +
         theme(legend.position = 'bottom', panel.grid = element_blank(),
               panel.spacing = unit(panel.space, 'cm'),
-              plot.title = element_text(size = base.size + 1, face = 'bold'),
+              plot.title = element_text(size = base.size, face = 'bold'),
               axis.text = element_text(size = axis.size),
               strip.text = element_text(size = base.size),
               legend.text = element_text(size = base.size - 3))
